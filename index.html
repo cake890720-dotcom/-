@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f2e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="旅途手帳">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>旅途記帳手帳</title>
+<style>
+:root{--paper:#fbf6ec;--card:#fffdf8;--ink:#594b3b;--muted:#9b8871;--line:#eee4d6;--accent:#a88c69;--green:#718b70;--rose:#c58e83;--shadow:0 5px 18px #6b53300d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:620px;margin:auto;padding:18px 15px 38px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1px}.hero{padding:14px 2px 18px}.hero h1{font-size:29px;margin:8px 0 4px;letter-spacing:2px}.hero p{margin:0;color:var(--muted);font-size:13px}.card{background:var(--card);border:1px solid #f0e8dc;border-radius:19px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}.section-title{font-size:17px;font-weight:700;margin:0 0 14px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1px}.total{font-size:34px;font-weight:750;letter-spacing:.5px;margin:4px 0 13px;color:#735a42}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.progress{height:9px;border-radius:99px;background:#f0e9df;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--green);border-radius:99px;width:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#f8f2e8;border-radius:13px;padding:11px}.stat strong{display:block;font-size:19px;margin-top:3px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}input,select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fffefa;color:var(--ink);padding:12px;font-size:16px;outline:none;min-height:44px}input:focus,select:focus{border-color:var(--accent)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:13px 15px;font-size:15px;font-weight:650;cursor:pointer}.primary{background:#8e9d82;color:white;width:100%;margin-top:7px}.soft{background:#f2eadf;color:#735a42}.danger{color:#b46f64;background:#fbefec;padding:7px 10px;font-size:12px}.chip{display:inline-block;border-radius:99px;background:#f3ecdf;padding:5px 9px;font-size:11px;color:#8c765a}.expense{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.expense:last-child{border-bottom:0}.expense-name{font-weight:650}.expense-sub{font-size:11px;color:var(--muted);margin-top:4px}.expense-right{text-align:right;white-space:nowrap;font-weight:700}.empty{text-align:center;color:var(--muted);padding:25px 5px;font-size:13px}.category-line{margin:12px 0}.category-line .bar{height:7px;background:#f0e9df;border-radius:99px;overflow:hidden;margin-top:6px}.category-line .bar i{display:block;height:100%;background:#b59a78;border-radius:99px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:11px;line-height:1.6;color:var(--muted)}.footer{text-align:center;color:#b3a28c;font-size:11px;padding:15px}.hidden{display:none!important}button:active{transform:scale(.99)}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>✿ TRAVEL NOTEBOOK</span><span id="today"></span></div>
+ <header class="hero"><div class="chip">MY LITTLE JOURNEY ✈</div><h1>旅途記帳手帳</h1><p>把旅途中的每一份小確幸，好好收藏起來 ♡</p></header>
+
+ <section class="card">
+  <div class="row"><h2 class="section-title">✿ 旅遊花費總覽</h2><span class="eyebrow">TWD / 新台幣</span></div>
+  <div class="field"><label>目前旅程</label><div class="row"><select id="tripSelect" aria-label="選擇旅程"></select><button class="btn soft" id="newTrip">＋ 新旅程</button></div></div>
+  <div class="eyebrow">累積消費</div><div class="total" id="total">NT$ 0</div>
+  <div class="row"><span class="muted">旅遊預算</span><strong id="budgetLabel">NT$ 50,000</strong></div>
+  <div class="progress"><i id="progress"></i></div>
+  <div class="row"><span class="muted" id="percent">已使用 0%</span><span id="remaining" class="muted">剩餘 NT$ 50,000</span></div>
+  <div class="stats"><div class="stat"><span class="muted">記帳筆數</span><strong id="count">0</strong></div><div class="stat"><span class="muted">平均每筆</span><strong id="average">NT$ 0</strong></div></div>
+  <div class="field"><label for="budget">設定旅遊預算（TWD）</label><input id="budget" type="number" min="0" inputmode="decimal" value="50000"></div>
+ </section>
+
+ <section class="card">
+  <h2 class="section-title">✎ 新增一筆消費</h2>
+  <form id="expenseForm">
+   <div class="field"><label for="date">消費日期</label><input id="date" type="date" required></div>
+   <div class="field"><label for="description">消費項目</label><input id="description" maxlength="80" placeholder="例如：一蘭拉麵、藥妝店購物" required></div>
+   <div class="grid2">
+    <div class="field"><label for="amount">消費金額</label><input id="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="輸入金額" required></div>
+    <div class="field"><label for="currency">幣別</label><select id="currency"><option value="JPY">🇯🇵 日圓 JPY</option><option value="KRW">🇰🇷 韓元 KRW</option><option value="USD">🇺🇸 美元 USD</option><option value="EUR">🇪🇺 歐元 EUR</option><option value="TWD">🇹🇼 台幣 TWD</option><option value="CNY">🇨🇳 人民幣 CNY</option><option value="HKD">🇭🇰 港幣 HKD</option><option value="THB">🇹🇭 泰銖 THB</option><option value="SGD">🇸🇬 新加坡幣 SGD</option></select></div>
+   </div>
+   <div class="field"><label for="rate">換算匯率（1 外幣 = 幾 TWD）</label><input id="rate" type="number" min="0.000001" step="any" inputmode="decimal"></div>
+   <div class="row muted"><span id="rateStatus">匯率載入後可離線使用</span><button type="button" class="btn soft" id="refreshRate">更新匯率</button></div>
+   <div class="field" style="background:#f8f2e8;border-radius:12px;padding:12px"><div class="muted">預估台幣金額</div><strong style="font-size:23px;color:#735a42" id="preview">NT$ 0</strong></div>
+   <div class="grid2">
+    <div class="field"><label for="category">消費分類</label><select id="category"><option>飲食</option><option>交通</option><option>購物</option><option>住宿</option><option>景點娛樂</option><option>生活用品</option><option>其他</option></select></div>
+    <div class="field"><label for="payment">付款方式</label><select id="payment"><option>信用卡</option><option>現金</option><option>電子支付</option></select></div>
+   </div>
+   <button class="btn primary" type="submit">＋ 儲存這筆消費</button>
+  </form>
+ </section>
+
+ <section class="card"><div class="row"><h2 class="section-title">♡ 消費明細</h2><select id="filter" style="width:auto;max-width:125px"><option value="全部">全部分類</option><option>飲食</option><option>交通</option><option>購物</option><option>住宿</option><option>景點娛樂</option><option>生活用品</option><option>其他</option></select></div><div id="expenses"></div></section>
+ <section class="card"><h2 class="section-title">✿ 分類花費統計</h2><div id="categories"></div></section>
+ <section class="card"><h2 class="section-title">📒 備份你的旅遊帳本</h2><div class="actions"><button class="btn soft" id="export">匯出 CSV</button><button class="btn soft" id="backup">備份全部資料</button><label class="btn soft" style="text-align:center;cursor:pointer">還原備份<input id="restore" type="file" accept="application/json" class="hidden"></label><button class="btn soft" id="install" style="display:none">加入主畫面</button></div><p class="note">資料會保存在這台裝置的 Safari 本機儲存空間。建議定期匯出或備份；清除網站資料、重置手機或更換裝置可能會使本機資料消失。</p></section>
+ <div class="footer">Made with ♡ for your little adventures<br>TRAVEL MORE · WORRY LESS</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n||0).toLocaleString('en-US'), today=new Date().toISOString().slice(0,10);
+$('today').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'});
+$('date').value=today;
+const defaults={JPY:0.21,KRW:0.022,USD:32,EUR:37,TWD:1,CNY:4.45,HKD:4.1,THB:0.9,SGD:24};
+let data=load();
+function load(){try{let x=JSON.parse(localStorage.getItem('travelNotebookV1'));if(x&&x.trips&&x.trips.length)return x}catch(e){}return {trips:[{id:'trip-'+Date.now(),name:'我的旅行',budget:50000,expenses:[]}],active:null,rates:{...defaults}}}
+if(!data.active)data.active=data.trips[0].id;
+function save(){localStorage.setItem('travelNotebookV1',JSON.stringify(data))}
+function trip(){return data.trips.find(t=>t.id===data.active)||data.trips[0]}
+function money(n){return 'NT$ '+fmt(n)}
+function render(){
+ const t=trip();$('tripSelect').innerHTML=data.trips.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('tripSelect').value=t.id;
+ $('budget').value=t.budget;$('budgetLabel').textContent=money(t.budget);let total=t.expenses.reduce((s,e)=>s+e.twd,0),pct=t.budget>0?total/t.budget*100:0;
+ $('total').textContent=money(total);$('count').textContent=t.expenses.length;$('average').textContent=money(t.expenses.length?total/t.expenses.length:0);
+ $('progress').style.width=Math.min(100,pct)+'%';$('percent').textContent='已使用 '+pct.toFixed(1)+'%';$('remaining').textContent=(t.budget-total>=0?'剩餘 ':'超出 ')+money(Math.abs(t.budget-total));
+ const filter=$('filter').value,items=[...t.expenses].filter(e=>filter==='全部'||e.category===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+ $('expenses').innerHTML=items.length?items.map(e=>`<div class="expense"><div style="min-width:0"><div class="expense-name">${esc(e.description)}</div><div class="expense-sub">${e.date} · ${e.category} · ${e.payment}<br>${fmt(e.amount)} ${e.currency} × ${e.rate}</div></div><div class="expense-right">${money(e.twd)}<br><button class="btn danger" data-del="${e.id}">刪除</button></div></div>`).join(''):'<div class="empty">還沒有消費紀錄<br>開始收藏旅途中的小確幸吧 ♡</div>';
+ $('categories').innerHTML=['飲食','交通','購物','住宿','景點娛樂','生活用品','其他'].map(c=>{let v=t.expenses.filter(e=>e.category===c).reduce((s,e)=>s+e.twd,0);return `<div class="category-line"><div class="row"><span>${c}</span><strong>${money(v)}</strong></div><div class="bar"><i style="width:${total?v/total*100:0}%"></i></div></div>`}).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setRate(){let c=$('currency').value;$('rate').value=data.rates[c]||defaults[c];preview()}
+function preview(){let n=Number($('amount').value)||0,r=Number($('rate').value)||0;$('preview').textContent=money(n*r)}
+$('currency').addEventListener('change',setRate);$('amount').addEventListener('input',preview);$('rate').addEventListener('input',preview);
+$('budget').addEventListener('change',()=>{trip().budget=Math.max(0,Number($('budget').value)||0);save();render()});
+$('tripSelect').addEventListener('change',e=>{data.active=e.target.value;save();render()});
+$('newTrip').onclick=()=>{let name=prompt('請輸入旅程名稱，例如：2026 東京自由行');if(!name||!name.trim())return;let t={id:'trip-'+Date.now(),name:name.trim(),budget:50000,expenses:[]};data.trips.push(t);data.active=t.id;save();render()};
+$('filter').onchange=render;
+$('expenses').addEventListener('click',e=>{let id=e.target.dataset.del;if(id&&confirm('確定刪除這筆消費嗎？')){trip().expenses=trip().expenses.filter(x=>x.id!==id);save();render()}});
+$('expenseForm').onsubmit=e=>{e.preventDefault();let amount=Number($('amount').value),rate=Number($('rate').value);if(!(amount>0&&rate>0))return alert('請確認金額與匯率');let c=$('currency').value;data.rates[c]=rate;trip().expenses.push({id:'e-'+Date.now()+'-'+Math.random().toString(16).slice(2),date:$('date').value,description:$('description').value.trim(),amount,currency:c,rate,twd:amount*rate,category:$('category').value,payment:$('payment').value,created:Date.now()});save();$('description').value='';$('amount').value='';preview();render()};
+async function updateRate(){let c=$('currency').value;if(c==='TWD'){$('rate').value=1;$('rateStatus').textContent='台幣匯率固定為 1';preview();return} $('rateStatus').textContent='正在取得最新參考匯率…';try{let r=await fetch(`https://api.frankfurter.dev/v1/latest?base=${c}&symbols=TWD`);if(!r.ok)throw Error();let j=await r.json(),v=j.rates.TWD;if(!v)throw Error();data.rates[c]=v;$('rate').value=v;save();$('rateStatus').textContent=`參考匯率已更新 · ${j.date}`;preview()}catch(e){$('rate').value=data.rates[c]||defaults[c];$('rateStatus').textContent='目前無法連線，使用已保存的參考匯率';preview()}}
+$('refreshRate').onclick=updateRate;
+$('export').onclick=()=>{let rows=[['旅程','日期','項目','分類','幣別','原幣金額','匯率','台幣金額','付款方式']];data.trips.forEach(t=>t.expenses.forEach(e=>rows.push([t.name,e.date,e.description,e.category,e.currency,e.amount,e.rate,e.twd,e.payment])));let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'旅遊記帳.csv')};
+$('backup').onclick=()=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'旅途手帳備份.json');
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('restore').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.trips||!Array.isArray(x.trips))throw Error();if(confirm('還原備份會取代目前這台裝置的所有旅程資料，確定嗎？')){data=x;if(!data.active)data.active=data.trips[0].id;save();render();alert('備份還原完成')}}catch(err){alert('檔案格式不正確，無法還原')}e.target.value=''};
+let deferred;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').style.display='block'});
+$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('在 iPhone Safari 中，請使用「分享」→「加入主畫面」。')};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+setRate();render();updateRate();
+</script>
+</body></html>
